@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Challenge visit check</title>
+<body>
+<p id="status">Waiting for the challenge visit.</p>
+<script>
+(function () {
+  const status = document.getElementById("status");
+  const hookId = new URLSearchParams(location.hash.slice(1)).get("hook");
+  if (!hookId || !/^[0-9a-f-]{36}$/i.test(hookId)) {
+    status.textContent = "No webhook configured.";
+    return;
+  }
+
+  const beacon = new Image();
+  beacon.referrerPolicy = "no-referrer";
+  beacon.src = "https://webhook.site/" + hookId + "?event=cats-visit-check";
+  status.textContent = "Visit check sent.";
+})();
+</script>
+</body>
+</html>
